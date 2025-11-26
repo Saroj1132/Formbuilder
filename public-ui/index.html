@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Submission</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Available Forms</h1>
+        </header>
+
+        <div id="formsList"></div>
+
+        <div id="formContainer" style="display: none;">
+            <button onclick="backToList()" class="btn-back">← Back to Forms</button>
+            <div id="formContent"></div>
+        </div>
+
+        <div id="successMessage" class="success-message" style="display: none;">
+            <h2>✓ Form Submitted Successfully!</h2>
+            <p>Thank you for your submission.</p>
+            <button onclick="backToList()" class="btn-primary">Submit Another Form</button>
+        </div>
+    </div>
+
+    <script src="public.js"></script>
+</body>
+</html>

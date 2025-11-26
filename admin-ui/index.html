@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Form Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Form Builder - Admin Panel</h1>
+            <div class="auth-section">
+                <input type="password" id="adminToken" placeholder="Enter admin token">
+                <button onclick="saveToken()">Save Token</button>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('forms')">Forms</button>
+            <button class="tab-btn" onclick="showTab('submissions')">Submissions</button>
+        </div>
+
+        <!-- Forms Tab -->
+        <div id="formsTab" class="tab-content active">
+            <div class="actions">
+                <button onclick="showCreateForm()" class="btn-primary">Create New Form</button>
+            </div>
+
+            <div id="formsList"></div>
+
+            <!-- Create/Edit Form Modal -->
+            <div id="formModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeFormModal()">&times;</span>
+                    <h2 id="formModalTitle">Create Form</h2>
+                    <form id="formForm">
+                        <input type="hidden" id="formId">
+                        <div class="form-group">
+                            <label>Title:</label>
+                            <input type="text" id="formTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description:</label>
+                            <textarea id="formDescription"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Save Form</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Field Editor Modal -->
+            <div id="fieldModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeFieldModal()">&times;</span>
+                    <h2>Add/Edit Field</h2>
+                    <form id="fieldForm">
+                        <div class="form-group">
+                            <label>Label:</label>
+                            <input type="text" id="fieldLabel" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Name (unique):</label>
+                            <input type="text" id="fieldName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Type:</label>
+                            <select id="fieldType" onchange="handleFieldTypeChange()">
+                                <option value="text">Text</option>
+                                <option value="textarea">Textarea</option>
+                                <option value="number">Number</option>
+                                <option value="email">Email</option>
+                                <option value="date">Date</option>
+                                <option value="checkbox">Checkbox</option>
+                                <option value="radio">Radio</option>
+                                <option value="select">Select</option>
+                                <option value="file">File Upload</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="fieldRequired">
+                                Required
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>Order:</label>
+                            <input type="number" id="fieldOrder" value="0" required>
+                        </div>
+                        <div id="optionsGroup" class="form-group" style="display:none;">
+                            <label>Options (comma-separated):</label>
+                            <input type="text" id="fieldOptions" placeholder="Option1, Option2, Option3">
+                        </div>
+                        <div id="validationGroup" class="form-group">
+                            <label>Min (length/value):</label>
+                            <input type="number" id="fieldMin">
+                            <label>Max (length/value):</label>
+                            <input type="number" id="fieldMax">
+                            <label>Regex:</label>
+                            <input type="text" id="fieldRegex" placeholder="^[A-Za-z]+$">
+                        </div>
+                        <div id="fileConfigGroup" class="form-group" style="display:none;">
+                            <h4>File Upload Configuration</h4>
+                            <label>Max File Size (bytes):</label>
+                            <input type="number" id="fileMaxSize" value="5242880" placeholder="5242880 (5MB)">
+                            <label>Allowed File Types (comma-separated):</label>
+                            <input type="text" id="fileAllowedTypes" placeholder="image/jpeg, image/png, application/pdf">
+                            <label>Storage Type:</label>
+                            <select id="fileStorageType">
+                                <option value="local">Local Storage</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Add Field</button>
+                    </form>
+                    <div id="fieldsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submissions Tab -->
+        <div id="submissionsTab" class="tab-content">
+            <div class="actions">
+                <button onclick="exportSubmissions()" class="btn-secondary">Export All to CSV</button>
+            </div>
+            <div id="submissionsList"></div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
